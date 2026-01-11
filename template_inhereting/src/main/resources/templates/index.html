@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base::layout(~{::title}, ~{::body})">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>EaseKart | Online store</title>
+</head>
+<body>
+   <section>
+    <div id="hero">
+        <h2>Home Page</h2>
+       <div id="para">
+           <p>Welcome to easekart. A e-commerce application</p>
+       </div>
+        <img th:src="@{/assests/hero-img.png}" alt="profile picture" id="profile-pic">
+    </div>
+
+   </section>
+
+   <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

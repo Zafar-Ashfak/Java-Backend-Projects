@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Maulana Azad National Urdu University</title>
+    <style>
+        li {
+            list-style: none;
+        }
+
+        #address {
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <h1>College Details</h1>
+    <div>
+        <ul>
+            <li>College ID: <span th:text="${id}"></span></li>
+            <li>Name: <span th:text="${name}"></span></li>
+            <li>Email: <span th:text="${email}"></span> </li>
+            <li>Phone: <span th:text="${phoneNumber}"></span> </li>
+            <li id="address">Address: <span th:text="${address}"></span> </li>
+        </ul>
+    </div>
+
+<!--    th:include is now less use -->
+    <footer th:include="footer::footer" id="hostTag">
+    </footer>
+
+</body>
+</html>

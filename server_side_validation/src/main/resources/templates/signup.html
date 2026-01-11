@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+          name="viewport">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Signup page</title>
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" rel="stylesheet">
+</head>
+<body style="background-color: #c9c9c9">
+<div class="container">
+    <div class="row d-flex justify-content-center mt-5">
+        <h1 class="text-center">Signup form</h1>
+        <div class="col-md-5 mt-4 p-4 bg-white">
+
+            <form method="post" th:action="@{/submit}" th:object="${signupData}">
+                <div class="mb-3">
+                    <label
+                            class="form-label"
+                            for="exampleInputUsername1">
+                        Username
+                    </label>
+                    <input
+                            aria-describedby="usernameHelp"
+                            class="form-control"
+                            id="exampleInputUsername1"
+                            name="username"
+                            th:classappend="${#fields.hasErrors('username') ? 'is-invalid' : '' } "
+                            th:value="${signupData.username}"
+                            type="text"
+                    >
+
+                    <div class="invalid-feedback" id="validationServer03Feedback"
+                         th:each="e : ${#fields.errors('username')}"
+                         th:text="${e}"></div>
+
+                </div>
+                <div class="mb-3">
+                    <label
+                            class="form-label"
+                            for="exampleInputEmail1">
+                        Email
+                    </label>
+                    <input
+                            aria-describedby="emailHelp"
+                            class="form-control"
+                            id="exampleInputEmail1"
+                            name="email"
+                            th:classappend="${#fields.hasErrors('email') ? 'is-invalid' : '' } "
+                            th:value="${signupData.email}"
+                            type="email"
+                    >
+
+                    <div class="invalid-feedback" id="email" th:each="e : ${#fields.errors('email')}" th:text="${e}">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label
+                            class="form-label"
+                            for="exampleInputPassword1">
+                        Password
+                    </label>
+                    <input
+                            class="form-control"
+                            id="exampleInputPassword1"
+                            type="password">
+                </div>
+                <div class="mb-3 form-check">
+                    <label
+                            class="form-check-label"
+                            for="exampleCheck1">
+                        Agree terms and conditions
+                    </label>
+
+                    <input
+                            class="form-check-input"
+                            id="exampleCheck1"
+                            name="agreed"
+                            th:classappend="${#fields.hasErrors('agreed') ? 'is-invalid' : '' } "
+                            type="checkbox"
+                    >
+
+                    <div class="invalid-feedback" id="agreed" th:each="e : ${#fields.errors('agreed')}" th:text="${e}">
+                    </div>
+                    <div class="text-center mt-2 d-flex gap-2">
+                        <button class="btn btn-primary px-3" type="submit">Submit</button>
+                        <button class="btn btn-primary px-3" type="reset">Reset</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

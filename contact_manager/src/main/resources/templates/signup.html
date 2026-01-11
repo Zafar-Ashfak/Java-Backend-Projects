@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" th:replace="base::layout(~{::section})" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+          name="viewport">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Document</title>
+</head>
+<body>
+<section class="main">
+    <div class="container">
+        <div class="row d-flex justify-content-center">
+            <div class="alert text-center " role="alert" th:classappend="${session.message.contentType}"
+                 th:if="${session.message}">
+                <p th:text="${session.message.content}"></p>
+                <th:block th:if="${session.message != null}"
+                          th:remove="all">
+                    <th:block th:text="${#session.removeAttribute('message')}"></th:block>
+                </th:block>
+            </div>
+            <div class="col-md-10">
+                <div class="signup-card">
+                    <div class="d-flex justify-content-center align-items-center gap-2">
+                        <img alt="signup logo" id="signup-img" th:src="@{/assets/signup.png}">
+                        <h1 class="text-center mb-2">Signup Here</h1>
+                    </div>
+                    <form class="d-flex flex-column gap-3 mt-3" method="post" th:action="@{/contact-manager/submit}"
+                          th:object="${user}">
+                        <div class="form-group">
+                            <label
+                                    for="username">
+                                Username
+                            </label>
+                            <input
+                                    aria-describedby="usernameHelp"
+                                    class="form-control"
+                                    id="username"
+                                    name="username"
+                                    th:classappend="${#fields.hasErrors('username') ? 'is-invalid' : '' } "
+                                    th:field="*{username}"
+                                    type="text"
+                            >
+                            <div class="invalid-feedback" id="validationServer03Feedback"
+                                 th:each="e : ${#fields.errors('username')}"
+                                 th:text="${e}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label
+                                    for="email">
+                                Email
+                            </label>
+                            <input
+                                    aria-describedby="emailHelp"
+                                    class="form-control"
+                                    id="email"
+                                    name="email"
+                                    th:classappend="${#fields.hasErrors('email') ? 'is-invalid' : '' } "
+                                    th:field="*{email}"
+                                    type="email"
+                            >
+                            <div class="invalid-feedback"
+                                 th:each="e : ${#fields.errors('email')}"
+                                 th:text="${e}"></div>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                    for="password">
+                                Password
+                            </label>
+                            <input
+                                    class="form-control"
+                                    id="password"
+                                    name="password"
+                                    type="password"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label
+                                    class="form-label"
+                                    for="about">
+                                About Yourself
+                            </label>
+                            <textarea
+                                    class="form-control"
+                                    id="about" name="about"
+                                    rows="8"
+                                    th:field="*{about}"
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group ">
+                            <input
+                                    class="form-check-input"
+                                    id="agreement"
+                                    name="agreement"
+                                    type="checkbox">
+                            <label
+                                    for="agreement">
+                                Accept Terms and Conditions
+                            </label>
+                        </div>
+
+                        <div class="form-group mt-3 d-flex justify-content-center gap-2">
+                            <button
+                                    class="btn btn-md text-white text-xl bg-success"
+                                    type="submit">
+                                Submit
+                            </button>
+                            <button
+                                    class="btn btn-md text-white text-xl bg-warning"
+                                    type="reset">
+                                Reset
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

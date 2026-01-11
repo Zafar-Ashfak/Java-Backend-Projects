@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" th:fragment="layout(content)" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title th:text="${title}"></title>
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-primary navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img alt="brand-logo" id="brand-logo" th:src="@{/assets/brand-logo.PNG}">
+        </a>
+        <button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
+                class="navbar-toggler"
+                data-bs-target="#navbarSupportedContent" data-bs-toggle="collapse" type="button">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-uppercase">
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link active fs-5" href="/contact-manager/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link active fs-5" href="/contact-manager/about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link active fs-5" href="/contact-manager/login">Login</a>
+                </li>
+
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link active fs-5" href="/contact-manager/signup">Sign up</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div th:replace="${content}"></div>
+<script crossorigin="anonymous"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

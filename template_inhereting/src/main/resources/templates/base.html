@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title th:replace="${title}"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav>
+        <ul id="navbar">
+            <li><a href="/easekart">Home</a></li>
+            <li><a href="/easekart/about">About</a></li>
+            <li><a href="/easekart/contact">Contact</a></li>
+            <li><a href="/easekart/services">Services</a></li>
+        </ul>
+    </nav>
+
+    <div th:replace="${content}"></div>
+
+    <footer>&copy; 2024 EaseKart | All rights reserved</footer>
+</body>
+</html>

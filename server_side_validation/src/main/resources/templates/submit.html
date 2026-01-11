@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Submit page</title>
+</head>
+<body>
+        <h1>Your form has been submitted successfully!!!</h1>
+        <div>
+
+            <h2>Your username- &nbsp;<span th:text="${signupData.username}"></span> </h2>
+            <h2>Your email- &nbsp;<span th:text="${signupData.email}"></span> </h2>
+        </div>
+</body>
+</html>

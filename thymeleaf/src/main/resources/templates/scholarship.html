@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Maulana Azad National University - Scholarship</title>
+</head>
+<body>
+    <h1>Maulana Azad National University - Scholarship Page</h1>
+
+    <!-- Elvish Condition   -->
+    <h3>Scholarship: <span
+            th:text="${isScholarshipAvailable} ? 'AVAILABLE' : 'NOT AVAILABLE' "
+            th:style="${isScholarshipAvailable} ? 'color:green' : 'color:red' "
+    ></span> </h3>
+
+    <!-- If-Unless Condition   -->
+    <h3>College type:
+        <span th:if="${isGovernment} == 'G'" >Government College</span>
+        <span th:unless="${isGovernment} == 'G'">Private College</span>
+    </h3>
+
+   <!--  Switch-Case Condition  -->
+    <div th:switch="${#lists.size(seats)}">
+        <p th:case="0">No seat available for scholarship</p>
+        <p th:case="1">1 seat available for scholarship</p>
+        <p th:case="*">Many seats available for scholarship</p>
+    </div>
+</body>
+</html>
